@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Kawaii Sound Studio",
+  "version": "1.0.1",
+  "description": "__MSG_description__",
+  "default_locale": "ja",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "__MSG_openTitle__", "default_icon": { "32": "icons/icon32.png" } },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "permissions": ["sidePanel", "storage", "tabs"],
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["pv.js", "content.js"], "all_frames": true, "run_at": "document_idle" }
+  ]
+}
