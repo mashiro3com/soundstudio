@@ -1,0 +1,136 @@
+---
+import { Image } from "astro:assets";
+import { T, STORE_URL } from "../data/i18n";
+import { X } from "../data/extra";
+import hero from "../assets/hero-character.png";
+import mascot from "../assets/mascot.png";
+
+interface Props { lang: "ja" | "en"; }
+const { lang } = Astro.props;
+const t = T[lang];
+const x = X[lang];
+const mods = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*/store-0*.png", { eager: true });
+const shot = (n: number) => mods[`../assets/shots/${lang}/store-0${n}.png`].default;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="container hero__bgwrap">
+      <div class="hero__char">
+        <Image src={hero} widths={[480, 720, 960]} sizes="(min-width: 60rem) 640px, 300px" formats={["avif", "webp"]} alt="" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <h1 id="hero-title">
+        <span class="h1__main">{x.h1.map((l: string, i: number) => <span class="line"><span style={`--i:${i}`}>{l}</span></span>)}</span>
+        <span class="h1__kind">{x.kind}</span>
+      </h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={STORE_URL}>{t.hero.cta}</a>
+        <a class="btn btn--secondary" href="#features">{t.nav.features}</a>
+      </div>
+    </div>
+    <div class="hero__shot">
+      <iframe class="promo" src="https://www.youtube-nocookie.com/embed/Jq-LvZBUOo4?rel=0" title={t.hero.video} loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="needs" aria-labelledby="needs-title">
+  <div class="container split">
+    <div class="split__head" data-reveal>
+      <h2 id="needs-title">{x.needsTitle}</h2>
+      <p class="lead">{x.needsLead}</p>
+      <div class="art art--mascot">
+        <Image src={mascot} widths={[320, 480]} sizes="(min-width: 60rem) 40vw, 100vw" formats={["avif", "webp"]} alt={lang === "en" ? "Pop-chan, the mascot" : "マスコットのポップちゃん"} loading="lazy" />
+      </div>
+    </div>
+    <dl class="table" data-stagger>
+      {x.needs.map(([k, v]: [string, string]) => <div class="table__row"><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </div>
+</section>
+
+<section class="section section--tint section--tall" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <h2 id="features-title" class="features__title" data-reveal>{x.pinnedTitle}</h2>
+    <div class="pinned" data-active="0">
+      <div class="pinned__visual" aria-hidden="true">
+        {x.pinned.map(([, , n]: [string, string, number], i: number) => (
+          <div class="pinned__frame" data-frame={i}>
+            <Image src={shot(n)} widths={[800, 1280]} sizes="(min-width: 60rem) 56vw, 100vw" format="webp" quality={82} alt="" loading={i === 0 ? "eager" : "lazy"} />
+          </div>
+        ))}
+      </div>
+      <div class="pinned__panels">
+        {x.pinned.map(([h, p, n]: [string, string, number], i: number) => (
+          <article class="panel" data-panel={i}>
+            <div class="panel__shot"><Image src={shot(n)} widths={[640, 960]} sizes="100vw" format="webp" quality={80} alt="" loading="lazy" /></div>
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="index" aria-labelledby="index-title">
+  <div class="container">
+    <h2 id="index-title" data-reveal>{x.indexTitle}</h2>
+    <ul class="index" data-stagger>
+      {t.features.map(([name, desc]: [string, string]) => (
+        <li class="index__row"><h3>{name}</h3><p>{desc}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" id="faq" aria-labelledby="faq-title">
+  <div class="container split">
+    <div class="split__head" data-reveal><h2 id="faq-title">{t.faqTitle}</h2></div>
+    <div class="faqs" data-stagger>
+      {t.faq.map(([q, a]: [string, string]) => (
+        <details class="faq"><summary>{q}</summary><p>{a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="close-title">
+  <div class="container split split--close">
+    <div class="split__head" data-reveal>
+      <h2 id="close-title">{x.closeTitle}</h2>
+      <p class="lead">{x.closeLead}</p>
+      <div class="close__actions"><a class="btn btn--primary" href={STORE_URL}>{t.hero.cta}</a></div>
+    </div>
+    <div class="close__char" data-reveal>
+      <Image src={hero} widths={[480, 720]} sizes="(min-width: 60rem) 40vw, 80vw" formats={["avif", "webp"]} alt="" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<script>
+  // 機能: 右の文章が中央を通るあいだ、左の画面を入れ替える
+  const wrap = document.querySelector<HTMLElement>(".pinned");
+  if (wrap) {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) wrap.dataset.active = (e.target as HTMLElement).dataset.panel ?? "0"; }),
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    wrap.querySelectorAll("[data-panel]").forEach((p) => io.observe(p));
+  }
+  // ナビ: 表示中のセクションに印
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav__links a[href*='#']")];
+  const seen = new IntersectionObserver(
+    (es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => (a.getAttribute("href")?.endsWith("#" + e.target.id) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    }),
+    { rootMargin: "-45% 0px -45% 0px" },
+  );
+  links.forEach((a) => { const s = document.querySelector(a.getAttribute("href")!.slice(a.getAttribute("href")!.indexOf("#"))); if (s) seen.observe(s); });
+</script>

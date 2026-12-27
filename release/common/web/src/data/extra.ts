@@ -1,0 +1,51 @@
+// 画面ごとの紹介 (固定表示のスクロール用) と、動作環境の表
+export const X: Record<"ja" | "en", any> = {
+  ja: {
+    kind: "Chrome 拡張機能",
+    h1: ["ブラウザの音を、", "かわいく自由に♪"],
+    needsTitle: "動作環境",
+    needsLead: "入れるのに、特別なものは要りません。",
+    needs: [
+      ["対応ブラウザ", "Google Chrome (Manifest V3)"],
+      ["使える場所", "動画・音声のあるページ。YouTube など"],
+      ["操作画面", "サイドパネル、またはアイコン直下のコンパクト表示"],
+      ["保存先", "ブラウザの中だけ。外部には送信しません"],
+      ["表示言語", "日本語、English"],
+    ],
+    pinnedTitle: "ひとつずつ、見てみる。",
+    pinned: [
+      ["キーも速度も、ひとつのパネルで。", "Transpose は±12半音、Speed は50〜200%。Pitch / Formant で声の太さまで変えられます。", 1],
+      ["曲ごとに、設定を覚える。", "気に入った設定を保存して、ライブラリからいつでも呼び出し。A–B ループとマーカーも曲ごとに残ります。", 2],
+      ["6つのルームで、残響を選ぶ。", "Room / Bath / Plush / Hall / Chapel / Space。Melty のふわふわコーラスも重ねられます。", 3],
+      ["ツールバーの真下に、ミニ版。", "必要なものだけを、アイコン直下にコンパクトに。さっと変えて、すぐ閉じられます。", 4],
+      ["7バンド EQ と、Maximizer。", "プリセットから選ぶか、自分で調整。小さくなった音量は Maximizer で、割れないように持ち上げます。", 5],
+    ],
+    indexTitle: "ぜんぶの機能",
+    closeTitle: "さっそく、かわいい音づくりを。",
+    closeLead: "Chrome ウェブストアから追加できます。",
+  },
+  en: {
+    kind: "Chrome extension",
+    h1: ["Make any sound", "in your browser cute ♪"],
+    needsTitle: "Requirements",
+    needsLead: "Nothing special to install.",
+    needs: [
+      ["Browser", "Google Chrome (Manifest V3)"],
+      ["Where it works", "Pages with video or audio, such as YouTube"],
+      ["Controls", "Side panel, or a compact view under the toolbar icon"],
+      ["Storage", "Only inside your browser. Nothing is sent out"],
+      ["Languages", "日本語, English"],
+    ],
+    pinnedTitle: "One at a time.",
+    pinned: [
+      ["Key and speed, in one panel.", "Transpose ±12 semitones, Speed 50–200%. Pitch and Formant even change a voice's character.", 1],
+      ["It remembers each song.", "Save the settings you like and recall them from the library. A–B loops and markers stay with the song.", 2],
+      ["Six rooms for the tail.", "Room, Bath, Plush, Hall, Chapel and Space. Layer on Melty's soft chorus too.", 3],
+      ["A mini version under the toolbar.", "Just what you need, right under the icon. Change it quickly, close it just as fast.", 4],
+      ["7-band EQ and a Maximizer.", "Pick a preset or tune it yourself. Lift a quiet track with the Maximizer, without clipping.", 5],
+    ],
+    indexTitle: "Every feature",
+    closeTitle: "Start making cute sounds.",
+    closeLead: "Add it from the Chrome Web Store.",
+  },
+};

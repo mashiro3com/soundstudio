@@ -15,3 +15,8 @@ chrome.runtime.onInstalled.addListener(init);
 chrome.runtime.onStartup.addListener(init);
 chrome.storage.onChanged.addListener((ch) => { const s = ch["studio.settings"]?.newValue; if (s) { mode(s); badge(s); } });
 init();
+
+// サイドパネル → コンパクト表示: パネルが閉じ終わってからポップアップを開く
+chrome.runtime.onMessage.addListener((m) => {
+  if (m && m.type === "open-popup-later") setTimeout(() => chrome.action.openPopup().catch(() => {}), Math.max(0, Math.min(2000, m.delay || 400)));
+});

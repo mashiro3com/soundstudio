@@ -1,21 +1,21 @@
 {
   "name": "kawaii-sound-studio-web",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "deploy": "vite build && wrangler pages deploy dist --project-name kawaiisoundstudio --branch main"
+    "dev": "bun scripts/subset-fonts.mjs && astro dev",
+    "build": "bun scripts/subset-fonts.mjs && astro build",
+    "preview": "astro preview",
+    "deploy": "bun run build && wrangler pages deploy dist --project-name kawaiisoundstudio --branch main"
   },
   "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^5.16.0",
+    "sharp": "^0.34.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^5.0.0",
-    "vite": "^7.0.0",
+    "subset-font": "^2.10.0",
     "wrangler": "^4.166.0"
   }
 }

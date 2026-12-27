@@ -240,15 +240,26 @@ const MINI = new URLSearchParams(location.search).has("mini");
 
 $("#btnMini").onclick = async () => {
   // コンパクト = ツールバーアイコン直下のポップアップ / フル = サイドパネル
-  S.mini = !MINI;
-  await chrome.storage.local.set({ "studio.settings": S, "studio.songs": songs });
-  if (MINI) {
-    const w = await chrome.windows.getLastFocused({ windowTypes: ["normal"] });
-    try { await chrome.sidePanel.open({ windowId: w.id }); } catch {}
+  // 保存 → 背景スクリプトが設定を反映、の順だと開く前に間に合わないので、ここで直接切り替えてから開く
+  const toMini = !MINI;
+  S.mini = toMini;
+  chrome.storage.local.set({ "studio.settings": S, "studio.songs": songs });
+  try {
+    await chrome.action.setPopup({ popup: toMini ? "sidepanel.html?mini=1" : "" });
+    await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: !toMini });
+  } catch {}
+  if (toMini) {
+    // 先にサイドパネルを閉じ、少し待ってからポップアップを出す (開くのは、閉じても生きている背景スクリプトに任せる)
+    chrome.runtime.sendMessage({ type: "open-popup-later", delay: 400 }).catch(() => {});
+    window.close();
   } else {
-    try { await chrome.action.openPopup(); } catch {}
+    // ポップアップ → サイドパネル: ユーザー操作の直後に開く
+    try {
+      const w = await chrome.windows.getLastFocused({ windowTypes: ["normal"] });
+      await chrome.sidePanel.open({ windowId: w.id });
+    } catch {}
+    window.close();
   }
-  window.close();
 };
 $("#miniM1").onclick = () => song.m1 != null && cmd("seek", { t: song.m1 });
 $("#miniM2").onclick = () => song.m2 != null && cmd("seek", { t: song.m2 });
@@ -403,6 +414,11 @@ $("#timeline").addEventListener("pointerdown", (e) => {
 });
 
 /* ---------- 描画 ---------- */
+function nameIconButtons() {
+  // アイコンだけのボタンに、読み上げ用の名前を付ける (title をそのまま使う)
+  document.querySelectorAll("button[title]:not([aria-label])").forEach((b) => b.setAttribute("aria-label", b.title));
+  document.querySelectorAll("button[title][aria-label]").forEach((b) => { if (b.getAttribute("aria-label") !== b.title && b.title) b.setAttribute("aria-label", b.title); });
+}
 function renderAll() {
   document.documentElement.dataset.theme = S.theme;
   applyLang();
@@ -457,6 +473,7 @@ function renderAll() {
   renderStatus();
   renderTime();
   if (!$("#lib").hidden) renderLib();
+  nameIconButtons();
 }
 
 function renderStatus() {

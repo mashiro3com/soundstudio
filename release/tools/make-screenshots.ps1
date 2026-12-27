@@ -5,6 +5,7 @@ $base = Join-Path $root 'common\screenshots'
 $dir = if ($Lang -eq 'en') { Join-Path $base 'raw-en' } else { Join-Path $base 'raw-ja' }
 $outDir = if ($Lang -eq 'en') { Join-Path $base 'en' } else { Join-Path $base 'ja' }
 New-Item -ItemType Directory -Force $outDir | Out-Null
+$dpr = 2   # 撮影ハーネス(shot-harness)は 2x で撮る
 $chibi = [System.Drawing.Image]::FromFile((Join-Path $root '..\dev\assets\chibi.png' | Resolve-Path))
 if (-not (Test-Path $dir) -or -not (Get-ChildItem $dir -File)) { Write-Error "元スクリーンショットを $dir に入れてください (撮影順: Play / Library / Mix / コンパクト / EQ)"; exit 1 }
 $OrderList = @($Order -split "," | ForEach-Object { [int]$_ })
@@ -23,8 +24,8 @@ $plan = @(
   @{ i = 0; c = @(0, 0, 417, 724); s = 1.0; t = 'キーも速度も、ひとつのパネルで'; u = 'Key, speed and effects in one panel' },
   @{ i = 1; c = @(0, 0, 416, 560); s = 1.3; t = '曲ごとに設定を保存'; u = 'Save settings for each song' },
   @{ i = 2; c = @(0, 0, 417, 700); s = 1.05; t = '6つのルームでリバーブ'; u = 'Reverb with 6 rooms' },
-  @{ i = 3; c = @(40, 50, 380, 620); s = 1.2; e = @(0, 0, 372, 606); es = 1.2; t = 'ツールバー直下のコンパクト表示'; u = 'Compact view under the toolbar' },
-  @{ i = 4; c = @(0, 20, 412, 370); s = 1.6; e = @(0, 0, 420, 400); es = 1.55; t = '7バンドEQ'; u = '7-band EQ with presets' }
+  @{ i = 3; c = @(0, 0, 372, 606); s = 1.2; e = @(0, 0, 372, 606); es = 1.2; t = 'ツールバー直下のコンパクト表示'; u = 'Compact view under the toolbar' },
+  @{ i = 4; c = @(0, 355, 417, 369); s = 1.6; e = @(0, 355, 417, 369); es = 1.6; t = '7バンドEQ'; u = '7-band EQ with presets' }
 )
 
 $n = 1
@@ -33,7 +34,7 @@ foreach ($p in $plan) {
   $bmp = New-Object System.Drawing.Bitmap 1280, 800
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = 'AntiAlias'; $g.InterpolationMode = 'HighQualityBicubic'; $g.TextRenderingHint = 'AntiAliasGridFit'; $g.PixelOffsetMode = 'HighQuality'
-  $bg = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle 0, 0, 1280, 800), [System.Drawing.Color]::FromArgb(58, 24, 40), [System.Drawing.Color]::FromArgb(194, 67, 127), 35)
+  $bg = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(27, 20, 72))
   $g.FillRectangle($bg, 0, 0, 1280, 800)
   # 薄いちびキャラ
   $ia = New-Object System.Drawing.Imaging.ImageAttributes
@@ -53,7 +54,7 @@ foreach ($p in $plan) {
   $path = RoundRect $sx $sy $cw $ch 18
   $g.SetClip($path)
   $srcH = [int]($ch / $p.s)
-  $g.DrawImage($src, (New-Object System.Drawing.Rectangle $sx, $sy, $cw, $ch), $p.c[0], $p.c[1], $p.c[2], [Math]::Min($srcH, $p.c[3]), [System.Drawing.GraphicsUnit]::Pixel)
+  $g.DrawImage($src, (New-Object System.Drawing.Rectangle $sx, $sy, $cw, $ch), ($p.c[0] * $dpr), ($p.c[1] * $dpr), ($p.c[2] * $dpr), ([Math]::Min($srcH, $p.c[3]) * $dpr), [System.Drawing.GraphicsUnit]::Pixel)
   $g.ResetClip()
   $pen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(90, 255, 255, 255), 2)
   $g.DrawPath($pen, $path)

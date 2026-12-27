@@ -7,8 +7,8 @@ import {
 
 export const FPS = 30;
 const REC = staticFile('rec.mp4');
-const PINK = '#ff5fd2';
-const CYAN = '#5ff0ff';
+const PINK = '#b3a6ff';
+const CYAN = '#6fd0f5';
 const FONT = 'LINE Seed JP';
 
 /* ---- フォント (同梱の LINE Seed JP) ---- */
@@ -58,10 +58,10 @@ const Background = () => {
   const frame = useCurrentFrame();
   const drift = Math.sin(frame / 90) * 20;
   return (
-    <AbsoluteFill style={{ background: 'linear-gradient(135deg, #3a1828 0%, #7a2b52 55%, #c2437f 100%)' }}>
-      <Img src={staticFile('chibi.png')} style={{ position: 'absolute', right: -120 + drift, bottom: -140, width: 900, height: 900, opacity: 0.13,
+    <AbsoluteFill style={{ background: '#1b1448' }}>
+      <Img src={staticFile('chibi.png')} style={{ position: 'absolute', right: -120 + drift, bottom: -140, width: 900, height: 900, objectFit: 'contain', opacity: 0.13,
         WebkitMaskImage: 'radial-gradient(circle at 60% 60%, #000 35%, transparent 72%)' }} />
-      <Img src={staticFile('chibi.png')} style={{ position: 'absolute', left: -200 - drift, top: -240, width: 760, height: 760, opacity: 0.08, transform: 'scaleX(-1)',
+      <Img src={staticFile('chibi.png')} style={{ position: 'absolute', left: -200 - drift, top: -240, width: 760, height: 760, objectFit: 'contain', opacity: 0.08, transform: 'scaleX(-1)',
         WebkitMaskImage: 'radial-gradient(circle at 40% 60%, #000 35%, transparent 72%)' }} />
       {Array.from({ length: 22 }).map((_, i) => <Sparkle key={i} i={i} frame={frame} />)}
     </AbsoluteFill>
@@ -89,7 +89,7 @@ const Badge = ({ text }) => {
   const pop = spring({ frame: frame - 4, fps: FPS, config: { damping: 12, stiffness: 180 } });
   return (
     <div style={{ position: 'absolute', left: 80, top: 64, padding: '10px 28px', borderRadius: 999,
-      background: 'rgba(255,255,255,0.92)', color: '#b8337a', fontFamily: FONT, fontWeight: 700, fontSize: 34,
+      background: 'rgba(255,255,255,0.92)', color: '#4535b0', fontFamily: FONT, fontWeight: 700, fontSize: 34,
       boxShadow: `0 0 30px ${PINK}99`, transform: `scale(${pop})`, transformOrigin: 'left center' }}>{text}</div>
   );
 };
@@ -132,7 +132,7 @@ const Scene = ({ s }) => {
 };
 
 /* ---- イントロ / アウトロ ---- */
-const Title = ({ sub, small, audioFrom, dur, out }) => {
+const Title = ({ sub, small, audioFrom, dur, img = 'chibi.png' }) => {
   const frame = useCurrentFrame();
   const total = sec(dur);
   const pop = spring({ frame, fps: FPS, config: { damping: 10, stiffness: 110 } });
@@ -142,7 +142,7 @@ const Title = ({ sub, small, audioFrom, dur, out }) => {
   return (
     <AbsoluteFill style={{ opacity: fade, alignItems: 'center', justifyContent: 'center' }}>
       <Audio src={REC} startFrom={sec(audioFrom)} volume={vol} />
-      <Img src={staticFile('chibi.png')} style={{ width: 430, height: 430, objectFit: 'contain', transform: `translateY(${bob}px) scale(${interpolate(pop, [0, 1], [0.6, 1])})`,
+      <Img src={staticFile(img)} style={{ width: 430, height: 430, objectFit: 'contain', transform: `translateY(${bob}px) scale(${interpolate(pop, [0, 1], [0.6, 1])})`,
         filter: `drop-shadow(0 0 36px ${PINK}cc)` }} />
       <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 124, color: '#fff', marginTop: 6, WebkitTextStroke: '10px rgba(20,0,30,0.8)', paintOrder: 'stroke fill',
         textShadow: `0 0 30px ${PINK}, 0 0 70px ${CYAN}`, transform: `scale(${interpolate(pop, [0, 1], [0.9, 1])})` }}>Kawaii Sound Studio</div>
@@ -167,11 +167,11 @@ export const Promo = () => {
   });
   seqs.push(
     <Sequence key="outro" from={at} durationInFrames={sec(OUTRO)}>
-      <Title sub="Chrome 拡張機能" small="Chrome Extension  ·  mashiro3.com" audioFrom={60} dur={OUTRO} />
+      <Title sub="Chrome 拡張機能" small="Chrome Extension  ·  mashiro3.com" audioFrom={60} dur={OUTRO} img='tachie.png' />
     </Sequence>,
   );
   return (
-    <AbsoluteFill style={{ background: '#2a0f20' }}>
+    <AbsoluteFill style={{ background: '#0d0a1c' }}>
       <Background />
       {seqs}
     </AbsoluteFill>

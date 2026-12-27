@@ -1,0 +1,19 @@
+---
+import { T, CONTACT } from "../data/i18n";
+interface Props { lang: "ja" | "en"; }
+const { lang } = Astro.props;
+const t = T[lang];
+const base = lang === "en" ? "/en" : "";
+---
+<section class="sec">
+  <div class="container container--narrow privacy">
+    <a class="back" href={base || "/"}>{t.back}</a>
+    <h1 data-reveal>{t.privacyTitle}</h1>
+    <p class="label" data-reveal>{t.updated}</p>
+    <ol data-stagger>
+      {t.privacy.map(([h, p]: [string, string]) => (
+        <li class="tile"><strong>{h}</strong><p>{h === "お問い合わせ" || h === "Contact" ? "" : p}{(h === "お問い合わせ" || h === "Contact") && <a href={`mailto:${CONTACT}`}>{CONTACT}</a>}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -24,12 +24,13 @@ Kawaii Sound Studio は、ブラウザで再生中の動画・音声を、その
 ツールバーのアイコンを押すと、サイドパネル（またはアイコン直下のコンパクト表示）で操作できます。
 
 【できること】
-・Transpose: ±12半音のキー変更、チューニング(Pitch)調整
+・Transpose: ±12半音のキー変更、チューニング(Pitch)調整(位相ボコーダで、こもりにくい音質)
 ・Speed: 50%〜200%の速度変更（ピッチ維持／ナイトコア風に連動も選べます）
 ・Equalizer: 7バンド + プリセット
 ・Vocal Reducer / Stem Mix: センター定位を操作する簡易ボーカル低減
-・Filter (LPF/HPF) + Resonance、Melty（ふわふわコーラス）、Formant（声の太さを変える）
+・Filter (LPF/HPF) + Resonance、Melty（ふわふわコーラス）、Formant（声の太さを変える。声質はそのままにピッチだけ動かせます）
 ・Reverb: Room / Bath / Plush / Hall / Chapel / Space の6ルーム
+・Maximizer: 小さくなった音量を、割れないように持ち上げる
 ・A–B ループ、マーカー、タップテンポ、メモ
 ・曲ごとの設定保存とライブラリ
 ・日本語 / English 切り替え
@@ -57,12 +58,13 @@ Kawaii Sound Studio lets you reshape the sound of any video or audio playing in 
 Click the toolbar icon to open it as a side panel (or a compact popup under the icon).
 
 Features
-- Transpose: ±12 semitones, plus fine tuning (Pitch)
+- Transpose: ±12 semitones, plus fine tuning (Pitch), with a phase-vocoder shifter that stays clear
 - Speed: 50%–200% (keep pitch, or link pitch for a nightcore feel)
 - Equalizer: 7 bands with presets
 - Vocal Reducer / Stem Mix: simple center-channel vocal reduction
-- Filter (LPF/HPF) + Resonance, Melty (soft chorus), Formant (voice character)
+- Filter (LPF/HPF) + Resonance, Melty (soft chorus), Formant (voice character, independent of pitch)
 - Reverb with 6 rooms: Room / Bath / Plush / Hall / Chapel / Space
+- Maximizer: lift a quiet track without clipping
 - A–B loop, markers, tap tempo, memo
 - Per-song saved settings and a library
 - Japanese / English UI

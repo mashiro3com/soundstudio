@@ -1,0 +1,123 @@
+---
+import "../styles/global.css";
+import { X } from "../data/extra";
+import { T, CONTACT, HOME, STORE_URL } from "../data/i18n";
+import rgFont from "../styles/fonts/LINESeedJP-Rg.woff2?url";
+import bdFont from "../styles/fonts/LINESeedJP-Bd.woff2?url";
+
+interface Props { lang: "ja" | "en"; title?: string; description?: string; privacy?: boolean; }
+const { lang, title, privacy = false } = Astro.props;
+const t = T[lang];
+const base = lang === "en" ? "/en" : "";
+const fullTitle = title ?? (lang === "en" ? "Kawaii Sound Studio — Make any sound in your browser cute" : "Kawaii Sound Studio — ブラウザの音を、かわいく自由に");
+const description = lang === "en"
+  ? "A cute Chrome extension to change key, speed, EQ and reverb of videos and audio on YouTube and more."
+  : "YouTubeなどの動画・音声のキー変更、速度変更、EQ、ボーカル低減、リバーブをサイドパネルから操作できるChrome拡張機能。";
+const path = Astro.url.pathname.replace(/\/$/, "");
+const canonical = new URL(path || "/", Astro.site).href;
+const otherHref = privacy ? (lang === "en" ? "/privacy" : "/en/privacy") : (lang === "en" ? "/" : "/en");
+const ogImage = new URL("/og.png", Astro.site).href;
+const links: [string, string][] = [
+  [`${base}/#features`, t.nav.features],
+  [`${base}/#needs`, X[lang].needsTitle],
+  [`${base}/#faq`, t.nav.faq],
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0a1c" />
+    <meta name="color-scheme" content="dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ja" href={new URL(privacy ? "/privacy" : "/", Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(privacy ? "/en/privacy" : "/en", Astro.site).href} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={rgFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bdFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kawaii Sound Studio" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js-motion");
+    </script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__bar">
+        <a class="nav__brand" href={base || "/"} aria-label="Kawaii Sound Studio">
+          <img src="/icon.png" width="32" height="32" alt="" />
+          <span>Kawaii Sound Studio</span>
+        </a>
+        <nav class="nav__links" aria-label="Main">
+          {links.map(([href, label]) => <a href={href}>{label}</a>)}
+          <a href={`${base}/privacy`} aria-current={privacy ? "page" : undefined}>{t.nav.privacy}</a>
+        </nav>
+        <div class="nav__end">
+          <details class="lang" data-lang-menu>
+            <summary aria-label="Language"><span>{lang === "en" ? "English" : "日本語"}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.25 6 8l4-3.75" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <ul class="lang__list">
+              <li><a href={lang === "ja" ? undefined : otherHref} hreflang="ja" lang="ja" aria-current={lang === "ja" ? "page" : undefined}>日本語</a></li>
+              <li><a href={lang === "en" ? undefined : otherHref} hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>English</a></li>
+            </ul>
+          </details>
+          <a class="btn btn--primary btn--sm" href={STORE_URL}>{t.hero.cta}</a>
+        </div>
+      </div>
+      <span class="nav__progress" aria-hidden="true"></span>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <div class="container">
+        <div class="foot__row">
+          <ul>
+            <li><a href={`${base}/privacy`}>{t.footer.privacy}</a></li>
+            <li><a href={`mailto:${CONTACT}`}>{t.footer.contact}</a></li>
+            <li><a href={HOME}>mashiro3.com</a></li>
+          </ul>
+          <p>© 2026 Kawaii Sound Studio · {t.footer.made}</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 1) 登場: [data-reveal] は一度だけふわっと、[data-stagger] の子は順番に
+      document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((p) =>
+        [...p.children].forEach((c, i) => { (c as HTMLElement).dataset.reveal = ""; (c as HTMLElement).style.setProperty("--i", String(Math.min(i, 8))); }),
+      );
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+      // 2) 言語メニュー: 外をクリックか Esc で閉じる
+      const menu = document.querySelector("[data-lang-menu]");
+      if (menu) {
+        document.addEventListener("click", (e) => { if (!menu.contains(e.target as Node)) menu.removeAttribute("open"); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu.removeAttribute("open"); });
+      }
+
+      // 3) .spot: ポインタを追うハイライト
+      if (!reduce) document.querySelectorAll<HTMLElement>(".spot").forEach((el) =>
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          el.style.setProperty("--my", `${e.clientY - r.top}px`);
+        }),
+      );
+
+      // 4) スクロールするとナビに罫線
+      const nav = document.querySelector(".nav");
+      const onScroll = () => nav?.classList.toggle("is-scrolled", scrollY > 8);
+      addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    </script>
+  </body>
+</html>
